@@ -1,0 +1,20 @@
+name: fetch-eplan-2027
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Download RAR from iDrive S3
+        run: |
+          curl -sSL --fail --max-time 5400 -o eplan-electric-p8-2027.rar 'https://s3.us-west-2.idrivee2.com/download/directory/a03_electrical/a01_eplan-electrical/eplan-electric-p8-2027.rar?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=1cfueWia1rlgAMLic16N%2F20261229%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261229T131038Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=9c68bb44026d0fe5c954da32bd4af3cc68593e4374674e6f3eb876071f0ab6d5'
+          ls -la eplan-electric-p8-2027.rar
+          stat -c 'SIZE_BYTES=%s' eplan-electric-p8-2027.rar
+      - name: Publish as release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN {{
+        run: |
+          gh release create v2027.0 eplan-electric-p8-2027.rar --title 'EPLAN Electric P8 2027 (full)' --notes 'Relay for Andy.'
