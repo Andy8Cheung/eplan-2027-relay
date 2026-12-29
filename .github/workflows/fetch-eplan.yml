@@ -15,6 +15,6 @@ jobs:
           stat -c 'SIZE_BYTES=%s' eplan-electric-p8-2027.rar
       - name: Publish as release asset
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN {{
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create v2027.0 eplan-electric-p8-2027.rar --title 'EPLAN Electric P8 2027 (full)' --notes 'Relay for Andy.'
